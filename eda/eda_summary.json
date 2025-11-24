@@ -1,0 +1,24 @@
+{
+  "total_samples": 8124,
+  "total_features": 22,
+  "target_distribution": {
+    "e": 4208,
+    "p": 3916
+  },
+  "imbalance_ratio": 1.0745658835546477,
+  "missing_columns": [
+    "stalk-root"
+  ],
+  "top_features_chi2": [
+    "odor",
+    "spore-print-color",
+    "gill-color",
+    "ring-type",
+    "stalk-surface-above-ring",
+    "stalk-surface-below-ring",
+    "gill-size",
+    "stalk-color-above-ring",
+    "stalk-color-below-ring",
+    "bruises"
+  ]
+}

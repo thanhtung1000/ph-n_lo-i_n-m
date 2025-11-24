@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Phân loại Nấm</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="header-content">
+                <div class="logo">🍄</div>
+                <h1>Hệ Thống Phân Loại Nấm</h1>
+                <p class="header-subtitle">Xác định loại nấm có ăn được hay có độc</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Introduction Section -->
+            <section class="intro-section">
+                <h2>👋 Chào mừng đến với ứng dụng phân loại nấm</h2>
+                <p>
+                    Ứng dụng này sử dụng mô hình <strong>XGBoost Machine Learning</strong> để giúp bạn xác định loại nấm có 
+                    <strong>an toàn ăn được</strong> hay <strong>có độc</strong>. Độ chính xác <strong>97.97%</strong>.
+                </p>
+                <div class="info-box">
+                    <p>
+                        <strong>⚠️ Lưu ý:</strong> Luôn xin ý kiến của các chuyên gia trước khi ăn bất kỳ loại nấm nào từ thiên nhiên.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Form Section -->
+            <section class="form-section">
+                <h2>Nhập Thông Tin Nấm (7 Đặc điểm Quan Trọng)</h2>
+                <form id="mushroomForm">
+                    <div class="form-grid">
+                        <!-- gill-color -->
+                        <div class="form-group">
+                            <label for="gill-color"><span class="feature-name">Màu mang 🎭</span></label>
+                            <select id="gill-color" name="gill-color" required>
+                                <option value="">-- Chọn --</option>
+                                <option value="b">Đỏ (b)</option>
+                                <option value="e">Đỏ nhạt (e)</option>
+                                <option value="g">Xám (g)</option>
+                                <option value="h">Hơi xám (h)</option>
+                                <option value="k">Đen (k)</option>
+                                <option value="n">Nâu (n)</option>
+                                <option value="o">Cam (o)</option>
+                                <option value="p">Hồng (p)</option>
+                                <option value="r">Xanh (r)</option>
+                                <option value="u">Tím (u)</option>
+                                <option value="w">Trắng (w)</option>
+                                <option value="y">Vàng (y)</option>
+                            </select>
+                        </div>
+
+                        <!-- ring-type -->
+                        <div class="form-group">
+                            <label for="ring-type"><span class="feature-name">Loại vành 🔹</span></label>
+                            <select id="ring-type" name="ring-type" required>
+                                <option value="">-- Chọn --</option>
+                                <option value="p">Có vành nửa đường kính (p)</option>
+                                <option value="e">Có vành mỏng (e)</option>
+                                <option value="f">Vành nối đến gốc (f)</option>
+                                <option value="n">Không có vành (n)</option>
+                                <option value="l">Có vành dày (l)</option>
+                            </select>
+                        </div>
+
+                        <!-- population -->
+                        <div class="form-group">
+                            <label for="population"><span class="feature-name">Quy mô quần xã 👥</span></label>
+                            <select id="population" name="population" required>
+                                <option value="">-- Chọn --</option>
+                                <option value="a">Phong phú (a)</option>
+                                <option value="c">Tập trung (c)</option>
+                                <option value="n">Vừa phải (n)</option>
+                                <option value="s">Ít (s)</option>
+                                <option value="v">Rất ít (v)</option>
+                                <option value="y">Cô đơn (y)</option>
+                            </select>
+                        </div>
+
+                        <!-- gill-spacing -->
+                        <div class="form-group">
+                            <label for="gill-spacing"><span class="feature-name">Khoảng cách mang 📏</span></label>
+                            <select id="gill-spacing" name="gill-spacing" required>
+                                <option value="">-- Chọn --</option>
+                                <option value="c">Gần nhau (c)</option>
+                                <option value="w">Xa nhau (w)</option>
+                            </select>
+                        </div>
+
+                        <!-- gill-size -->
+                        <div class="form-group">
+                            <label for="gill-size"><span class="feature-name">Kích thước mang 📐</span></label>
+                            <select id="gill-size" name="gill-size" required>
+                                <option value="">-- Chọn --</option>
+                                <option value="b">Rộng (b)</option>
+                                <option value="n">Hẹp (n)</option>
+                            </select>
+                        </div>
+
+                        <!-- odor -->
+                        <div class="form-group">
+                            <label for="odor"><span class="feature-name">Mùi hương 👃</span></label>
+                            <select id="odor" name="odor" required>
+                                <option value="">-- Chọn --</option>
+                                <option value="n">Không có mùi (n)</option>
+                                <option value="a">Mùi thơm (a)</option>
+                                <option value="l">Mùi lạ (l)</option>
+                                <option value="c">Mùi hóa học (c)</option>
+                                <option value="f">Mùi khó chịu (f)</option>
+                                <option value="m">Mùi tệ (m)</option>
+                                <option value="p">Mùi như tiêu (p)</option>
+                                <option value="s">Mùi cay xát (s)</option>
+                                <option value="y">Mùi như hành tây (y)</option>
+                            </select>
+                        </div>
+
+                        <!-- stalk-root -->
+                        <div class="form-group">
+                            <label for="stalk-root"><span class="feature-name">Loại gốc thân 🌳</span></label>
+                            <select id="stalk-root" name="stalk-root" required>
+                                <option value="">-- Chọn --</option>
+                                <option value="b">Bầu cua (b)</option>
+                                <option value="c">Clup (c)</option>
+                                <option value="e">Bằng (e)</option>
+                                <option value="r">Rễ (r)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">🔍 Phân loại</button>
+                        <button type="reset" class="btn btn-secondary">🔄 Nhập lại</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Result Section -->
+            <section id="resultSection" class="result-section" style="display: none;">
+                <h2>📊 Kết Quả Phân Loại</h2>
+                <div class="result-card">
+                    <div class="result-icon" id="resultIcon">🤔</div>
+                    <div class="result-content">
+                        <h3 id="resultTitle">Đang xử lý...</h3>
+                        <p id="resultText"></p>
+                        <div class="confidence-bar-wrapper">
+                            <span>Độ tin cậy:</span>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                            <span id="confidencePercent">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section id="errorSection" class="error-section" style="display: none;">
+                <h2>⚠️ Lỗi</h2>
+                <div class="error-box">
+                    <p id="errorMessage"></p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Hệ Thống Phân Loại Nấm | Sử dụng XGBoost ML Model</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

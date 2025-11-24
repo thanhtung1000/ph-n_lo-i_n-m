@@ -1,0 +1,29 @@
+{
+  "approach": "Deep Learning - Autoencoder",
+  "architecture": {
+    "encoder": "22 \u2192 16 \u2192 10 (ReLU)",
+    "decoder": "10 \u2192 16 \u2192 22 (ReLU)",
+    "bottleneck_size": 10,
+    "total_parameters": "Estimated ~800 (sklearn MLP)"
+  },
+  "training": {
+    "loss_function": "Mean Squared Error (MSE)",
+    "optimizer": "Adam (lr=0.001)",
+    "iterations": 500,
+    "final_train_loss": 0.04533801478501685
+  },
+  "features": {
+    "input_dimensions": 22,
+    "output_dimensions": 10,
+    "compression_ratio": "2.2x",
+    "mean_reconstruction_error": 0.09009427368779123
+  },
+  "files_created": [
+    "autoencoder_model.pkl",
+    "encoder_model.pkl",
+    "scaler.pkl",
+    "label_encoders.pkl",
+    "encoded_features.csv",
+    "training_history.json"
+  ]
+}

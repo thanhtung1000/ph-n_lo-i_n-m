@@ -1,0 +1,6 @@
+{
+  "iterations": 500,
+  "final_loss": 0.04533801478501685,
+  "reconstruction_error_mean": 0.09009427368779123,
+  "reconstruction_error_std": 0.08072270630353649
+}
